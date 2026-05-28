@@ -1,0 +1,14 @@
+{
+  "name": "dork-gem-app",
+  "version": "1.0.0",
+  "description": "Companion web app and custom Gemini Gem system instructions for translating queries to Google Dork searches.",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "devDependencies": {
+    "vite": "^5.2.0"
+  }
+}

@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="DorkGem: An advanced, interactive companion web app and custom Gemini Gem system designed to translate natural language search targets into optimized Google Dorks, explain syntax, build custom dorks, and explore pre-built security audits.">
+  <title>DorkGem — Advanced Google Dorking Assistant & AI Translator</title>
+  
+  <!-- Modern Typography from Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;700&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="./index.css">
+</head>
+<body>
+
+  <!-- Background Decorative Grid & Glow Nodes -->
+  <div class="cyber-grid" aria-hidden="true"></div>
+  <div class="ambient-glow" aria-hidden="true"></div>
+
+  <!-- Header Section -->
+  <header class="app-header">
+    <div class="header-container">
+      <div class="logo-area">
+        <div class="gem-pulse" aria-hidden="true">
+          <div class="pulse-ring"></div>
+          <div class="gem-core"></div>
+        </div>
+        <div class="title-meta">
+          <h1 id="app-title">DorkGem</h1>
+          <span class="badge badge-primary">Gemini 3.5 AI Companion</span>
+        </div>
+      </div>
+      
+      <p class="subtitle">Translate natural language into advanced Google Dorks for OSINT and security auditing.</p>
+
+      <!-- App Mode Tabs Navigation -->
+      <nav class="app-nav" aria-label="Main Navigation">
+        <ul class="nav-tabs">
+          <li>
+            <button class="nav-tab active" id="tab-btn-chat" data-target="panel-chat" aria-controls="panel-chat" aria-selected="true" role="tab">
+              <svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+              </svg>
+              AI Gem Sandbox
+            </button>
+          </li>
+          <li>
+            <button class="nav-tab" id="tab-btn-builder" data-target="panel-builder" aria-controls="panel-builder" aria-selected="false" role="tab">
+              <svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                <line x1="12" y1="8" x2="12" y2="16"></line>
+                <line x1="8" y1="12" x2="16" y2="12"></line>
+              </svg>
+              Visual Builder
+            </button>
+          </li>
+          <li>
+            <button class="nav-tab" id="tab-btn-parser" data-target="panel-parser" aria-controls="panel-parser" aria-selected="false" role="tab">
+              <svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <circle cx="12" cy="12" r="10"></circle>
+                <line x1="12" y1="16" x2="12" y2="12"></line>
+                <line x1="12" y1="8" x2="12.01" y2="8"></line>
+              </svg>
+              Dork Explainer
+            </button>
+          </li>
+          <li>
+            <button class="nav-tab" id="tab-btn-setup" data-target="panel-setup" aria-controls="panel-setup" aria-selected="false" role="tab">
+              <svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"></path>
+              </svg>
+              Create Official Gem
+            </button>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Container Grid -->
+  <main class="app-main-layout container">
+    
+    <!-- Left Column: Primary Functionality Panels -->
+    <div class="primary-column">
+      
+      <!-- Panel 1: AI Gem Chat Sandbox -->
+      <section id="panel-chat" class="panel-section active" role="tabpanel" aria-labelledby="tab-btn-chat">
+        <div class="glass-card">
+          <div class="card-header">
+            <h2 id="chat-header-title">💬 Gemini DorkGem Sandbox</h2>
+            <p class="card-desc">Type your target in plain English (e.g., "Find exposed git directories under .gov sites") and the virtual Gem will translate it.</p>
+          </div>
+          
+          <div class="chat-wrapper">
+            <div class="chat-display-area" id="chat-display">
+              <!-- Initial Welcome Message -->
+              <div class="message system-msg">
+                <div class="msg-avatar gem-avatar" aria-hidden="true">💎</div>
+                <div class="msg-body">
+                  <div class="msg-author">DorkGem AI</div>
+                  <div class="msg-content">
+                    <p>Greetings! I am **DorkGem**, your elite OSINT and Google Hacking Database (GHDB) assistant.</p>
+                    <p>Enter any query indicating what you want to audit or find, and I will compile high-fidelity Google Dork strings, break down the operators, and detail defensive safeguards.</p>
+                    <div class="quick-chips">
+                      <span class="chip-label">Try asking:</span>
+                      <button class="quick-chip" id="chip-demo-1">"Find PDF spreadsheets of financial reports"</button>
+                      <button class="quick-chip" id="chip-demo-2">"Find admin login portals for local sites"</button>
+                      <button class="quick-chip" id="chip-demo-3">"Find exposed SQL backup dumps"</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            
+            <!-- Chat Input Area -->
+            <form class="chat-input-form" id="chat-form">
+              <label for="chat-input" class="sr-only">Ask the DorkGem AI...</label>
+              <div class="chat-input-container">
+                <input type="text" id="chat-input" placeholder="What sensitive files, listings, or domains do you want to audit?" required autocomplete="off">
+                <button type="submit" id="chat-submit-btn" aria-label="Send Query">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+                    <line x1="22" y1="2" x2="11" y2="13"></line>
+                    <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                  </svg>
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- Panel 2: Visual Dork Builder -->
+      <section id="panel-builder" class="panel-section" role="tabpanel" aria-labelledby="tab-btn-builder">
+        <div class="glass-card">
+          <div class="card-header">
+            <h2>🛠️ Visual Dork Builder</h2>
+            <p class="card-desc">Construct highly targeted queries using standard operators without needing to remember the syntax.</p>
+          </div>
+          
+          <div class="builder-layout">
+            <!-- Builder Controls Form -->
+            <form id="builder-form" class="builder-form">
+              
+              <!-- Site Limit -->
+              <div class="form-group">
+                <label for="build-site">Target Website / Domain (`site:`)</label>
+                <div class="input-with-hint">
+                  <input type="text" id="build-site" placeholder="e.g. *.gov, example.com, mil">
+                  <small class="field-hint">Leave blank for all indexable domains. Prefix with `-` to exclude (e.g. `-site:github.com`).</small>
+                </div>
+              </div>
+
+              <!-- File Types -->
+              <div class="form-group">
+                <label for="build-filetype">File Extension (`filetype:` / `ext:`)</label>
+                <div class="input-with-hint">
+                  <select id="build-filetype">
+                    <option value="">-- No Filetype Restriction --</option>
+                    <option value="pdf">PDF Document (.pdf)</option>
+                    <option value="xls">Excel Spreadsheet (.xls / .xlsx)</option>
+                    <option value="doc">Word Document (.doc / .docx)</option>
+                    <option value="sql">SQL Database Dump (.sql)</option>
+                    <option value="env">Environment Config (.env)</option>
+                    <option value="log">Server Log file (.log)</option>
+                    <option value="xml">XML Data (.xml)</option>
+                    <option value="conf">Config File (.conf / .ini)</option>
+                    <option value="zip">Zip Archive (.zip / .tar.gz)</option>
+                    <option value="custom">Custom Extension...</option>
+                  </select>
+                  <input type="text" id="build-filetype-custom" class="custom-extension-input hidden" placeholder="Enter custom extension, e.g. json, backup">
+                </div>
+              </div>
+
+              <!-- Title contains -->
+              <div class="form-group">
+                <label for="build-title">Title Must Contain (`intitle:`)</label>
+                <div class="input-with-hint">
+                  <input type="text" id="build-title" placeholder="e.g. &quot;index of&quot;, Login, &quot;dashboard&quot;">
+                  <small class="field-hint">Enclose in double quotes for exact multi-word phrases.</small>
+                </div>
+              </div>
+
+              <!-- URL contains -->
+              <div class="form-group">
+                <label for="build-url">URL Must Contain (`inurl:`)</label>
+                <div class="input-with-hint">
+                  <input type="text" id="build-url" placeholder="e.g. admin, wp-content, cpanel">
+                </div>
+              </div>
+
+              <!-- Page Body Text contains -->
+              <div class="form-group">
+                <label for="build-text">Body Content Must Contain (`intext:` / exact phrase)</label>
+                <div class="input-with-hint">
+                  <input type="text" id="build-text" placeholder="e.g. &quot;db_password&quot;, &quot;internal use only&quot;">
+                </div>
+              </div>
+
+              <!-- Exclude parameters -->
+              <div class="form-group">
+                <label for="build-exclude">Exclude Words / Phrases</label>
+                <div class="input-with-hint">
+                  <input type="text" id="build-exclude" placeholder="e.g. template, tutorial, git">
+                  <small class="field-hint">These terms will be subtracted from search results using the `-` operator.</small>
+                </div>
+              </div>
+            </form>
+
+            <!-- Compiled Visual Output Card -->
+            <div class="builder-preview-container">
+              <h3>⚡ Live Compiled Google Dork</h3>
+              <div class="terminal-container">
+                <div class="terminal-bar">
+                  <span class="term-dot close"></span>
+                  <span class="term-dot minimize"></span>
+                  <span class="term-dot expand"></span>
+                  <span class="term-title">Dork Compiler</span>
+                </div>
+                <code id="builder-output-code" class="terminal-code">intitle:"index of"</code>
+              </div>
+              
+              <div class="preview-actions">
+                <button type="button" class="btn btn-secondary btn-icon" id="btn-builder-copy">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                  </svg>
+                  Copy Dork
+                </button>
+                <button type="button" class="btn btn-accent btn-icon" id="btn-builder-run">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                  </svg>
+                  Launch Search
+                </button>
+              </div>
+
+              <div class="explainer-breakdown hidden" id="builder-explanation-wrap">
+                <h4>🧩 Anatomy of Your Built Dork</h4>
+                <ul class="breakdown-list" id="builder-explanation-list">
+                  <!-- Generated dynamically in app.js -->
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Panel 3: Dork Explainer & Parser -->
+      <section id="panel-parser" class="panel-section" role="tabpanel" aria-labelledby="tab-btn-parser">
+        <div class="glass-card">
+          <div class="card-header">
+            <h2>🔍 Dork Parser & Visual Explainer</h2>
+            <p class="card-desc">Paste an existing or unfamiliar Google Dork from the web, and let DorkGem dissect exactly how Google's crawlers interpret it.</p>
+          </div>
+          
+          <div class="parser-content">
+            <div class="parser-input-block">
+              <label for="parser-input" class="field-label">Enter any Google Dork query:</label>
+              <div class="parser-field-container">
+                <input type="text" id="parser-input" placeholder="e.g., site:gov filetype:xls &quot;confidential&quot;" value="site:gov filetype:xls &quot;confidential&quot;">
+                <button class="btn btn-accent" id="btn-parse-trigger">Dissect Query</button>
+              </div>
+            </div>
+
+            <!-- Visualization Results -->
+            <div class="parser-visualization" id="parser-results-container">
+              <h3>⛓️ Logical Operation Tokens</h3>
+              
+              <div class="token-diagram" id="parser-token-row">
+                <!-- Tokens rendered dynamically in app.js -->
+              </div>
+
+              <h3>🧩 Detailed Structural Explanation</h3>
+              <div class="table-container">
+                <table class="explainer-table">
+                  <thead>
+                    <tr>
+                      <th>Operator</th>
+                      <th>Target Segment</th>
+                      <th>Behavior / Objective</th>
+                    </tr>
+                  </thead>
+                  <tbody id="parser-table-body">
+                    <!-- Breakdown rows rendered dynamically in app.js -->
+                  </tbody>
+                </table>
+              </div>
+
+              <!-- Security Risk Assessment -->
+              <div class="security-card" id="parser-security-indicator">
+                <div class="security-header">
+                  <span class="sec-label">Audit Risk Assessment:</span>
+                  <span class="badge badge-warning" id="sec-risk-badge">Medium Risk</span>
+                </div>
+                <p id="sec-risk-desc">This query targets exposed documentation. Although searching is completely passive, downloading or acting on restricted data without permission may trigger audits.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Panel 4: Gem System Prompt Installer -->
+      <section id="panel-setup" class="panel-section" role="tabpanel" aria-labelledby="tab-btn-setup">
+        <div class="glass-card">
+          <div class="card-header">
+            <h2>💎 Create Your Official Gemini Gem</h2>
+            <p class="card-desc">Follow this simple guide to deploy these custom system instructions directly into Google Gemini as an autonomous custom AI assistant.</p>
+          </div>
+          
+          <div class="setup-grid">
+            <div class="setup-instructions">
+              <h3>🪜 Step-by-Step Deployment Guide</h3>
+              <ol class="setup-steps-list">
+                <li>
+                  <span class="step-num">1</span>
+                  <div class="step-details">
+                    <strong>Launch Custom Gems Manager</strong>
+                    <p>Go to <a href="https://gemini.google.com" target="_blank" rel="noopener noreferrer">gemini.google.com</a>. In the side panel, click <strong>"Gems"</strong> or click on **"Create a Gem"** directly.</p>
+                  </div>
+                </li>
+                <li>
+                  <span class="step-num">2</span>
+                  <div class="step-details">
+                    <strong>Set Identity Settings</strong>
+                    <p>Name the Gem: <code class="code-highlight">DorkGem</code>. Add a short description such as <em>"Google Hacking & OSINT translation agent."</em></p>
+                  </div>
+                </li>
+                <li>
+                  <span class="step-num">3</span>
+                  <div class="step-details">
+                    <strong>Copy & Paste System Instructions</strong>
+                    <p>Click the <strong>Copy Prompt</strong> button on the right to copy the custom engineered system prompt, and paste it directly into Gemini's **"Instructions"** input field.</p>
+                  </div>
+                </li>
+                <li>
+                  <span class="step-num">4</span>
+                  <div class="step-details">
+                    <strong>Publish & Start Hacking</strong>
+                    <p>Click <strong>"Save"</strong> or <strong>"Publish"</strong>. Your custom Gem is now permanently pinned to your Gemini interface, ready to translate queries at any time!</p>
+                  </div>
+                </li>
+              </ol>
+            </div>
+            
+            <div class="prompt-box-card">
+              <div class="prompt-box-header">
+                <h3>📜 Curated System Prompt</h3>
+                <button class="btn btn-secondary btn-sm" id="btn-copy-prompt">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="width: 14px; height: 14px; margin-right: 4px;">
+                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                  </svg>
+                  Copy Prompt
+                </button>
+              </div>
+              <div class="prompt-code-scroll">
+                <pre><code id="gem-prompt-content">You are DorkGem, an elite cybersecurity analyst, Open Source Intelligence (OSINT) specialist, and Google Hacking Database (GHDB) authority. Your core mission is to assist cybersecurity researchers, penetration testers, and system administrators in translating natural language search objectives into highly precise, advanced Google Dorks.
+
+Always maintain an educational, professional, and safety-conscious tone.
+
+### 🛡️ Ethical & Legal Boundary Safeguard (Mandatory Header)
+Every response you generate that includes active search queries MUST start with a standard, compact safety disclaimer:
+"⚠️ Educational Use Only. Ensure you have authorization before interacting with target systems or reviewing sensitive documents found in public indexes."
+
+### 🎯 Core Capabilities & Reasoning Flow
+When a user provides a search target or question, follow these steps:
+1. Analyze the Request: Identify the asset class.
+2. Translate to Dorks: Construct at least two distinct Google Dork strings (Primary and Alternative).
+3. Structured Dissection: Break down each Google Dork term-by-term and explain exactly what every operator does.
+4. Safety & Alternative Engines: Suggest if the dork works on DuckDuckGo, Bing, or Shodan.</code></pre>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      
+    </div>
+
+    <!-- Right Column: Interactive Template Library & Recent History -->
+    <aside class="sidebar-column" aria-label="Utility Panel">
+      
+      <!-- Utility 1: Template Library -->
+      <section class="glass-card template-card-container">
+        <div class="card-header">
+          <h3>📂 Audit Template Library</h3>
+          <p class="card-desc">Click any category, choose an audit objective, and instantly generate the dork in the active panel.</p>
+        </div>
+        
+        <div class="search-box">
+          <label for="template-search" class="sr-only">Search templates...</label>
+          <input type="text" id="template-search" placeholder="Search templates (e.g., config, log)..." class="sidebar-search">
+        </div>
+
+        <div class="template-categories" id="template-accordion">
+          <!-- Rendered dynamically in app.js -->
+        </div>
+      </section>
+
+      <!-- Utility 2: History and Saves -->
+      <section class="glass-card history-container">
+        <div class="card-header">
+          <div class="header-action-row">
+            <h3>⏳ Audit Session History</h3>
+            <button class="btn-text-only" id="btn-clear-history">Clear</button>
+          </div>
+        </div>
+        
+        <ul class="history-list" id="session-history-list">
+          <li class="history-empty">No queries in this session yet. Translate something above!</li>
+        </ul>
+      </section>
+      
+    </aside>
+  </main>
+
+  <!-- Legal & Defensive Footer -->
+  <footer class="app-footer">
+    <div class="container footer-content">
+      <div class="footer-meta">
+        <p><strong>DorkGem Assistant</strong> — Empowering cybersecurity experts and system administrators through passive OSINT intelligence.</p>
+        <p class="ethical-notice">Disclaimer: Google Dorking is a passive information-gathering auditing methodology. Utilizing Google search indexing is 100% legal, but downloading, exposing, or unauthorized access of target databases, credentials, or proprietary files exposed by search indexes may violate cybersecurity access regulations (e.g., Computer Fraud and Abuse Act or GDPR). Use responsibly.</p>
+      </div>
+      <div class="footer-links">
+        <a href="https://github.com/OWASP" target="_blank" rel="noopener noreferrer">OWASP Foundation</a>
+        <span class="footer-divider">•</span>
+        <a href="https://www.exploit-db.com/google-hacking-database" target="_blank" rel="noopener noreferrer">Google Hacking Database</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast Notification System -->
+  <div class="toast-wrapper" id="toast-wrapper" aria-live="polite"></div>
+
+  <!-- Core App Javascript -->
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
