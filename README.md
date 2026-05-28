@@ -1,5 +1,7 @@
 # 💎 DorkGem: Google Dorking Assistant & AI Translator
 
+![DorkGem Interface Preview](./assets/screenshot.png)
+
 **DorkGem** is an elegant, glassmorphic security auditing and OSINT (Open Source Intelligence) assistant. It features a curated system instruction prompt to build a custom Gemini Gem, alongside a premium interactive single-page companion dashboard that translates, compiles, parses, and executes advanced Google Dork queries.
 
 Designed for penetration testers, security researchers, and system administrators, DorkGem aims to make passive intelligence gathering visual, understandable, and highly optimized.
